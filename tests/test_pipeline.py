@@ -14,6 +14,8 @@ from pipeline.runner import list_pages, run_pipeline
 from pipeline.store import Store
 from pipeline.validate import check, quality
 from pipeline.schema import PageExtraction
+from pipeline.normalize import normalize
+from pipeline.errors import RateLimited, Transient
 
 
 def make_images(folder: Path, n: int):
@@ -60,8 +62,11 @@ def test_failures_do_not_stop_run_and_are_retried_next_run(tmp_path):
 def test_page_gives_up_after_total_attempts(tmp_path):
     make_images(tmp_path / "in", 2)
     cfg = cfg_for(tmp_path, max_attempts=2, max_total_attempts=4)
+    class AlwaysDown:
+        def generate(self, *a, **k):
+            raise Transient("503")
     for _ in range(3):
-        run_pipeline(cfg, client=MockClient(fail_rate=1.0))
+        run_pipeline(cfg, client=AlwaysDown())
     c = MockClient(fail_rate=0.0)
     res = run_pipeline(cfg, client=c)
     assert c.calls == 0 and len(res["gave_up"]) == 2
@@ -120,3 +125,63 @@ def test_validation_flags():
     assert any(f.startswith("bbox_invalid") for f in flags)
     assert any(f.startswith("table_ragged") for f in flags)
     assert quality(flags) == "review"
+
+
+def _ex(**kw):
+    base = {"page_type": "text"}
+    base.update(kw)
+    return PageExtraction.model_validate(base)
+
+
+def test_normalize_long_s_fractions_page_number_signature_columns():
+    ex = _ex(printed_page_number="184",
+             blocks=[{"type": "running_header", "text": "184"},
+                     {"type": "paragraph", "text": "the \u017ealine and 6\\frac{1}{2} in."},
+                     {"type": "catchword", "text": "D d 2"}],
+             tables=[{"kind": "price_list", "columns": ["Item", "Description", "Price"],
+                      "rows": [["1.", "x", "5.00"]]}])
+    ex.blocks[1].text = "the \u017ealine and 6\\frac{1}{2} in."
+    ex.blocks[1].text = ex.blocks[1].text.replace("\u017e", "\u017f")
+    out, notes = normalize(ex)
+    assert [b.type for b in out.blocks] == ["paragraph", "signature"]
+    assert out.blocks[0].text == "the saline and 6\u00bd in."
+    assert out.tables[0].columns == ["item_no", "description", "price"]
+    assert any(n.startswith("long_s_replaced") for n in notes)
+
+
+def test_real_catchword_is_not_retyped():
+    ex = _ex(blocks=[{"type": "catchword", "text": "By"}])
+    out, _ = normalize(ex)
+    assert out.blocks[0].type == "catchword"
+
+
+def test_suspect_f_for_s_flag():
+    ex = _ex(blocks=[{"type": "paragraph", "text": "faline fountains, fince all thefe falts"}])
+    flags = check(ex)
+    assert "suspect_f_for_s" in flags and quality(flags) == "review"
+
+
+def test_old_prompt_version_is_redone(tmp_path):
+    make_images(tmp_path / "in", 3)
+    cfg = cfg_for(tmp_path)
+    run_pipeline(cfg, client=MockClient())
+    store = Store(cfg.output_dir)
+    rec = store.load_page("scan_001")
+    rec["prompt_version"] = "v0"
+    store._write_atomic(store.pages / "scan_001.json", json.dumps(rec))
+    c = MockClient()
+    run_pipeline(cfg, client=c)
+    assert c.calls == 1                      # only the stale page
+
+
+def test_quota_failures_stop_run_and_are_not_counted(tmp_path):
+    make_images(tmp_path / "in", 10)
+    cfg = cfg_for(tmp_path, workers=1, max_attempts=2, quota_stop_after=3)
+
+    class AlwaysLimited:
+        def generate(self, *a, **k):
+            raise RateLimited("429")
+    res = run_pipeline(cfg, client=AlwaysLimited())
+    store = Store(cfg.output_dir)
+    assert res["aborted"] and "quota" in res["aborted"]
+    assert all(store.total_attempts(f"scan_{i:03d}") == 0 for i in range(1, 11))

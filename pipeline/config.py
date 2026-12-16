@@ -16,6 +16,7 @@ class Config:
     timeout_seconds: float = 120
     max_attempts: int = 5
     max_total_attempts: int = 12
+    quota_stop_after: int = 5
     backoff_base_seconds: float = 2.0
     backoff_max_seconds: float = 120.0
     max_side: int = 2000
@@ -34,7 +35,7 @@ def load_config(path: str = "config.yaml") -> Config:
     raw = yaml.safe_load(p.read_text()) or {}
     for key in ("input_dir", "output_dir", "provider", "model", "use_response_schema",
                 "workers", "requests_per_minute", "timeout_seconds", "max_attempts",
-                "max_total_attempts", "backoff_base_seconds", "backoff_max_seconds"):
+                "max_total_attempts", "quota_stop_after", "backoff_base_seconds", "backoff_max_seconds"):
         if key in raw:
             setattr(cfg, key, raw[key])
     img = raw.get("image") or {}

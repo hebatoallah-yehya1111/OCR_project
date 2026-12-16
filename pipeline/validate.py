@@ -1,11 +1,19 @@
 """Checks on the model output. Flags never delete data: they mark pages for review."""
+import re
 import zlib
 
 from .schema import PageExtraction
 
 # A page with any of these is marked quality = "review" and kept out of the training file.
 SEVERE = {"no_content", "blank_with_content", "bbox_invalid", "repetition_loop",
-          "plate_without_figures", "price_list_without_table", "table_ragged"}
+          "plate_without_figures", "price_list_without_table", "table_ragged",
+          "suspect_f_for_s"}
+
+
+# Words that only appear when a long s was read as f (not English words).
+F_FOR_S = {"fome", "fuch", "thefe", "thofe", "fince", "falt", "falts", "faline", "moft", "muft",
+           "alfo", "fo", "faid", "fubftance", "fubftances", "befides", "whofe", "fhall", "fhould",
+           "fhew", "ufed", "ufe", "itfelf", "himfelf", "themfelves", "becaufe", "caufe", "fubject"}
 
 
 def check(ex: PageExtraction) -> list[str]:
@@ -52,6 +60,10 @@ def check(ex: PageExtraction) -> list[str]:
             flags.append("repetition_loop")
     if any(n >= 3 for n in seen.values()):
         flags.append("repeated_blocks")
+
+    words = re.findall(r"[a-z]+", " ".join(b.text for b in ex.blocks).lower())
+    if sum(w in F_FOR_S for w in words) >= 3:
+        flags.append("suspect_f_for_s")
 
     if len(ex.uncertain) >= 5:
         flags.append("many_uncertain")

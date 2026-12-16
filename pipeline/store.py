@@ -28,9 +28,12 @@ class Store:
         except (OSError, json.JSONDecodeError):
             return None                       # damaged file counts as not done
 
-    def is_done(self, pid: str) -> bool:
+    def is_done(self, pid: str, prompt_version: str | None = None) -> bool:
         rec = self.load_page(pid)
-        return bool(rec) and rec.get("status") in ("ok", "blank")
+        if not rec or rec.get("status") not in ("ok", "blank"):
+            return False
+        # a page made with an older prompt is stale and gets redone
+        return prompt_version is None or rec.get("prompt_version") == prompt_version
 
     def save_page(self, rec: dict):
         pid = rec["page_id"]
@@ -55,7 +58,7 @@ class Store:
     def save_failure(self, pid: str, error: str, attempts: int):
         prev = self.total_attempts(pid)
         rec = {"page_id": pid, "status": "failed", "error": error[:500],
-               "total_attempts": prev + max(attempts, 1)}
+               "total_attempts": prev + attempts}
         self._write_atomic(self.failed / f"{pid}.json", json.dumps(rec, indent=1))
 
     def save_raw(self, pid: str, text: str, reason: str):

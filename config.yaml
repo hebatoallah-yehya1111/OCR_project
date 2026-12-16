@@ -2,14 +2,15 @@ input_dir: scans
 output_dir: out
 
 provider: gemini        # gemini | mock
-model : gemini-3.5-flash-lite           # run `python list_models.py` and copy a vision-capable model name here
+model: gemini-3.5-flash-lite           # run `python list_models.py` and copy a vision-capable model name here
 use_response_schema: true   # set to false if the API rejects the schema; output is still validated
 
 workers: 2
 requests_per_minute: 10     # check your real limit in AI Studio and lower this if needed
-timeout_seconds: 120
+timeout_seconds: 180
 max_attempts: 5             # per page, per run
-max_total_attempts: 12      # per page, across all runs; after this the page is left as failed
+max_total_attempts: 12      # per page, across all runs; rate-limit-only failures are not counted
+quota_stop_after: 5         # stop the run after this many pages in a row rejected by rate limits
 backoff_base_seconds: 2.0
 backoff_max_seconds: 120.0
 

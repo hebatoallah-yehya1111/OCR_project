@@ -20,6 +20,7 @@ class Fatal(Exception):
 class PageError(Exception):
     """A page used all its attempts."""
 
-    def __init__(self, message: str, attempts: int):
+    def __init__(self, message: str, attempts: int, quota_only: bool = False):
         super().__init__(message)
         self.attempts = attempts
+        self.quota_only = quota_only      # every failed attempt was a rate-limit rejection

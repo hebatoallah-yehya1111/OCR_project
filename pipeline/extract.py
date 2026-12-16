@@ -11,6 +11,7 @@ from .preprocess import prepare_image
 from .prompts import PROMPT, PROMPT_VERSION, REPAIR_NOTE
 from .schema import PageExtraction
 from . import validate
+from .normalize import normalize
 
 log = logging.getLogger("pipeline")
 SCHEMA_VERSION = 1
@@ -52,6 +53,8 @@ def extract_page(img, cfg, client, limiter, store, pid):
     schema = PageExtraction if cfg.use_response_schema else None
     usage_total = {"input_tokens": 0, "output_tokens": 0}
     last_error, repaired, attempts = "no attempt made", False, 0
+    events: list[str] = []                       # short reason for every failed attempt
+    only_rate_limits = True
     while attempts < cfg.max_attempts:
         attempts += 1
         limiter.wait()
@@ -63,21 +66,26 @@ def extract_page(img, cfg, client, limiter, store, pid):
             raise
         except RateLimited as exc:
             last_error = f"rate limited: {exc}"
+            events.append("rate_limited")
             time.sleep(_backoff(cfg, attempts, True))
             continue
         except (CallTimeout, Transient) as exc:
             last_error = f"{type(exc).__name__}: {exc}"
+            events.append(type(exc).__name__)
+            only_rate_limits = False
             time.sleep(_backoff(cfg, attempts, False))
             continue
         try:
-            return parse_output(text), usage_total, attempts
+            return parse_output(text), usage_total, attempts, events
         except ValueError as exc:
             last_error = f"malformed output: {str(exc)[:200]}"
+            events.append("malformed_output")
+            only_rate_limits = False
             store.save_raw(pid, text, last_error)
             if not repaired:                     # one repair try: show the model its own error
                 prompt = PROMPT + REPAIR_NOTE.format(error=str(exc)[:400])
                 repaired = True
-    raise PageError(last_error, attempts)
+    raise PageError(last_error, attempts, quota_only=only_rate_limits and attempts > 0)
 
 
 def process_page(path, cfg, client, store, limiter, abort: threading.Event) -> str:
@@ -103,19 +111,21 @@ def process_page(path, cfg, client, store, limiter, abort: threading.Event) -> s
         return "blank"
 
     try:
-        ex, usage, attempts = extract_page(img, cfg, client, limiter, store, pid)
+        ex, usage, attempts, events = extract_page(img, cfg, client, limiter, store, pid)
     except Fatal:
         abort.set()                               # stop other workers before they start new pages
         raise
     except PageError as exc:
-        store.save_failure(pid, str(exc), exc.attempts)
+        # rate-limit-only failures say nothing about the page, so they do not use up its attempts
+        store.save_failure(pid, str(exc), 0 if exc.quota_only else exc.attempts)
         log.warning("%s failed: %s", pid, exc)
-        return "failed"
+        return "failed_quota" if exc.quota_only else "failed"
     except Exception as exc:                      # never let one page stop the run
         store.save_failure(pid, f"unexpected {type(exc).__name__}: {exc}", 1)
         log.exception("%s unexpected error", pid)
         return "failed"
 
+    ex, notes = normalize(ex)
     data = ex.model_dump()
     for fig in data["figures"]:                   # pixel box in the original image
         y0, x0, y1, x1 = fig["bbox"]
@@ -123,7 +133,8 @@ def process_page(path, cfg, client, store, limiter, abort: threading.Event) -> s
                           round(x1 / 1000 * img.width), round(y1 / 1000 * img.height)]  # x0,y0,x1,y1
     flags = validate.check(ex)
     rec = {**base, "status": "ok", "model": cfg.model, "quality": validate.quality(flags),
-           "quality_flags": flags, **data, "usage": usage, "attempts": attempts,
+           "quality_flags": flags, "normalizations": notes, **data, "usage": usage,
+           "attempts": attempts, "retry_log": events,
            "elapsed_s": round(time.time() - started, 1)}
     store.save_page(rec)
     return "ok"

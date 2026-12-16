@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 BlockType = Literal["running_header", "heading", "paragraph", "footnote",
-                    "catchword", "caption", "other"]
+                    "catchword", "signature", "caption", "other"]
 PageType = Literal["text", "table", "plate", "price_list", "index",
                    "symbols", "blank", "other"]
 
