@@ -1,0 +1,136 @@
+{
+ "page_id": "scan_004",
+ "source_file": "scan_004.jpg",
+ "schema_version": 1,
+ "prompt_version": "v2",
+ "image": {
+  "width": 1521,
+  "height": 2000
+ },
+ "ink_score": 0.07625,
+ "status": "ok",
+ "model": "gemini-3.5-flash-lite",
+ "quality": "ok",
+ "quality_flags": [],
+ "normalizations": [],
+ "page_type": "price_list",
+ "printed_page_number": "184",
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Geissler Vacuum Tube Rotator."
+  },
+  {
+   "type": "paragraph",
+   "text": "By causing the tubes to rotate with different degrees of velocity, and altering the frequency of the discharge of the current, various optical phenomena are brought out, and a magnificent display is produced. (See cut page 183.)"
+  }
+ ],
+ "tables": [
+  {
+   "title": null,
+   "kind": "price_list",
+   "columns": [
+    "item_no",
+    "description",
+    "price"
+   ],
+   "rows": [
+    [
+     "2083a.",
+     "For 6 to 9 in. tubes.",
+     "$13.50"
+    ],
+    [
+     "2083b.",
+     "For 7 to 12 in. tubes",
+     "35.00"
+    ],
+    [
+     "2084.",
+     "Geissler Tubes.\n                         Size\n                         Length 6½\n                         Each\n                         Sml.\n                         8\n                         .80\n                         Med.\n                         8\n                         $1.50\n                         Lge.\n                         10 in.\n                         2.00",
+     ""
+    ],
+    [
+     "2084a.",
+     "set of 6, small size.",
+     "per set\n 4.50"
+    ],
+    [
+     "2084b.",
+     "“ 4, medium size.",
+     "“\n 5.50"
+    ],
+    [
+     "2084c.",
+     "“ 4, large size.",
+     "“\n 7.50"
+    ],
+    [
+     "2085.",
+     "No. 16; 16 in., on wooden foot (cut, page 185).",
+     "each\n 5.00"
+    ],
+    [
+     "2086.",
+     "“ 17; 16 “ ( “ “ “ ).",
+     "“\n 7.50"
+    ],
+    [
+     "2087.",
+     "“ 19; 10 “ ( “ “ “ ).",
+     "“\n 3.50"
+    ],
+    [
+     "2088.",
+     "“ 20; 20 “ ( “ “ “ ).",
+     "“\n 3.50"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "description": "Geissler tubes numbered 1 to 6, labeled 2084a.",
+   "label": "2084a.",
+   "bbox": [
+    110.0,
+    372.0,
+    264.0,
+    786.0
+   ],
+   "bbox_px": [
+    566,
+    220,
+    1196,
+    528
+   ]
+  },
+  {
+   "description": "Geissler tubes numbered 7 to 14, labeled 2084b and 2084c.",
+   "label": "2084b.",
+   "bbox": [
+    329.0,
+    242.0,
+    538.0,
+    924.0
+   ],
+   "bbox_px": [
+    368,
+    658,
+    1405,
+    1076
+   ]
+  }
+ ],
+ "symbols": [],
+ "uncertain": [],
+ "usage": {
+  "input_tokens": 1888,
+  "output_tokens": 841
+ },
+ "attempts": 2,
+ "retry_log": [
+  "Transient"
+ ],
+ "elapsed_s": 18.3
+}

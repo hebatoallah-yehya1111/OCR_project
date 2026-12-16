@@ -1,0 +1,75 @@
+{
+ "page_id": "scan_002",
+ "source_file": "scan_002.jpg",
+ "schema_version": 1,
+ "prompt_version": "v3",
+ "image": {
+  "width": 1393,
+  "height": 2000
+ },
+ "ink_score": 0.25412,
+ "status": "ok",
+ "model": "gemini-3.5-flash-lite",
+ "quality": "ok",
+ "quality_flags": [],
+ "normalizations": [],
+ "page_type": "text",
+ "printed_page_number": null,
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "B U T T E R"
+  },
+  {
+   "type": "paragraph",
+   "text": "less impure by some fluid mercury, or by some cinnabar, which are raised along with it: but it is easily purified from these extraneous substances by a second distillation with a gentle heat, when it passes very white and pure. This second distillation, as all other repeated distillations and sublimations for the purifying of substances, is called rectification."
+  },
+  {
+   "type": "paragraph",
+   "text": "Sweet sublimate, mercurial panacea, and white precipitate, are also mercurial combinations with marine acid ; and, like the corrosive sublimate, are capable of being decomposed by means of regulus of antimony, and of forming with it kinds of butter of antimony. But Lemeri observes, that these butters are less caustic than that made with corrosive sublimate; undoubtedly, because these mercurial compounds contain less marine acid."
+  },
+  {
+   "type": "paragraph",
+   "text": "Lastly, butter of antimony may be made with luna cornea, which is a combination of silver with very concentrated marine acid, which is nearly in the same state as it is in corrosive sublimate, (see LUNA CORNEA); because the marine acid has less affinity with silver than with regulus of antimony. This butter is called the lunar butter of antimony."
+  },
+  {
+   "type": "paragraph",
+   "text": "Butter of antimony then contains a very concentrated marine acid, which is not so intimately engaged with the regulus of antimony as to lose all its properties; hence we may account for the property which the butter of antimony has of attracting moisture from air, and for its causticity; for it is strongly corrosive, and is applied, like lapis infernalis, to ulcers and to carious bones. See CAUSTICITY."
+  },
+  {
+   "type": "paragraph",
+   "text": "This metallic salt has been called butter, from its consistence, which is nearly the same as that of butter, and from the facility with which it melts with a very gentle heat."
+  },
+  {
+   "type": "paragraph",
+   "text": "Butter of antimony ought to be classed amongst the salts which are at once crystallizable and deliquescent; for however confused the mass seems after distillation, it is in fact a heap of very small crystals."
+  },
+  {
+   "type": "paragraph",
+   "text": "By the operation of butter of antimony, and its properties, several essential properties of the marine acid and of regulus of antimony are discovered."
+  },
+  {
+   "type": "paragraph",
+   "text": "First, although the marine acid has a great affinity with this semi-metal, it cannot dissolve it, but when highly concentrated. This phenomenon is analogous to those presented by the marine acid with mercury and with silver, to both which it has a great affinity, but which it cannot dissolve."
+  },
+  {
+   "type": "signature",
+   "text": "O 3"
+  },
+  {
+   "type": "catchword",
+   "text": "dissolve"
+  }
+ ],
+ "tables": [],
+ "figures": [],
+ "symbols": [],
+ "uncertain": [],
+ "usage": {
+  "input_tokens": 2059,
+  "output_tokens": 748
+ },
+ "attempts": 1,
+ "retry_log": [],
+ "elapsed_s": 10.5
+}

@@ -185,3 +185,51 @@ def test_quota_failures_stop_run_and_are_not_counted(tmp_path):
     store = Store(cfg.output_dir)
     assert res["aborted"] and "quota" in res["aborted"]
     assert all(store.total_attempts(f"scan_{i:03d}") == 0 for i in range(1, 11))
+
+
+def test_table_cell_cleanup_and_noise_note():
+    ex = _ex(tables=[{"kind": "price_list", "columns": ["a", "b", "c"], "rows": [
+        ["1.", "Same, in case..", "150.00"],
+        ["2.", "per set", "per set\n 4.50"],
+        ["3.", "Geissler Tubes.\n     Size\n     Length\n     Each\n     Sml.", ""]]}])
+    out, notes = normalize(ex)
+    rows = out.tables[0].rows
+    assert rows[0][1] == "Same, in case"
+    assert rows[1][2] == "per set 4.50"
+    assert any(n.startswith("cell_layout_noise") for n in notes)
+    assert any(n.startswith("dot_leader_stripped") for n in notes)
+
+
+def test_spaced_caps_heading_becomes_running_header():
+    ex = _ex(blocks=[{"type": "heading", "text": "B U T T E R"},
+                     {"type": "heading", "text": "A real heading"}])
+    out, _ = normalize(ex)
+    assert [b.type for b in out.blocks] == ["running_header", "heading"]
+
+
+def test_only_option_limits_processing(tmp_path):
+    make_images(tmp_path / "in", 5)
+    cfg = cfg_for(tmp_path)
+    c = MockClient()
+    run_pipeline(cfg, client=c, only={"scan_002", "scan_004"})
+    assert c.calls == 2
+
+
+def test_slash_fractions_become_unicode():
+    ex = _ex(blocks=[{"type": "paragraph", "text": "chamber 6 1/2x2 in., 43 1/2 in., 20 1/4 in., one of 1/2 kilo, 3/16 stays, 6 \u00bd"}])
+    out, notes = normalize(ex)
+    assert out.blocks[0].text == "chamber 6\u00bdx2 in., 43\u00bd in., 20\u00bc in., one of \u00bd kilo, 3/16 stays, 6\u00bd"
+
+
+def test_renormalize_updates_saved_pages_without_model_calls(tmp_path):
+    from pipeline.renormalize import renormalize_all
+    make_images(tmp_path / "in", 2)
+    cfg = cfg_for(tmp_path)
+    run_pipeline(cfg, client=MockClient())
+    store = Store(cfg.output_dir)
+    rec = store.load_page("scan_001")
+    rec["blocks"].append({"type": "paragraph", "text": "load of 5 1/2 kilo"})
+    store._write_atomic(store.pages / "scan_001.json", json.dumps(rec))
+    assert renormalize_all(cfg) == 1
+    assert store.load_page("scan_001")["blocks"][-1]["text"] == "load of 5\u00bd kilo"
+    assert renormalize_all(cfg) == 0                   # running it again changes nothing

@@ -2,7 +2,7 @@ input_dir: scans
 output_dir: out
 
 provider: gemini        # gemini | mock
-model: gemini-3.5-flash-lite           # run `python list_models.py` and copy a vision-capable model name here
+model: SET_ME           # run `python list_models.py` and copy a vision-capable model name here
 use_response_schema: true   # set to false if the API rejects the schema; output is still validated
 
 workers: 2

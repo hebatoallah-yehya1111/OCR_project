@@ -1,0 +1,61 @@
+{
+ "page_id": "scan_003",
+ "source_file": "scan_003.jpg",
+ "schema_version": 1,
+ "prompt_version": "v2",
+ "image": {
+  "width": 1393,
+  "height": 2000
+ },
+ "ink_score": 0.15977,
+ "status": "ok",
+ "model": "gemini-3.5-flash-lite",
+ "quality": "ok",
+ "quality_flags": [],
+ "normalizations": [],
+ "page_type": "text",
+ "printed_page_number": null,
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "F L U O R"
+  },
+  {
+   "type": "paragraph",
+   "text": "which have only a secondary fluidity might be called liquid. But what name shall be given to the primary and essential fluidity of fire?"
+  },
+  {
+   "type": "paragraph",
+   "text": "This want of suitable expressions shews the little attention given by chemists and natural philosophers to fluidity, and to the properties of bodies by which they give and receive fluidity. From not having reflected on the properties of fire, and upon the effects which it produces upon other bodies, we have considered those substances as having an independent fluidity, which we have generally seen in a fluid or fused state; such as air, ethereal spirits, mercury, spirit of wine, and even water and oils; although we frequently see these two last mentioned substances become solid by cold, or want of active fire. The fixation of mercury by a sufficient degree of cold, the possibility of which is suspected in the Elements of the Theory of Chemistry, and is ascertained by experiments of some Members of the Academy at Petersburgh, induces us to conjecture, that every body is naturally solid or hard; and that all fluid bodies receive their fluidity from fire, which is the only substance essentially fluid."
+  },
+  {
+   "type": "paragraph",
+   "text": "However that may be, this is evident, that as the aggregation of every body which is fluid or liquid must be broken, or much diminished, fluidity is the most favourable state for the formation of new unions; and that every substance which forms a new combination must necessarily have or acquire this state. Therefore a precise and extensive knowledge concerning fluidity, and the properties of bodies by which they give and receive fluidity, is exceedingly important in chemistry. See AGGREGATION, SOLUTION, FIRE, FUSION, and LIQUEFACTION."
+  },
+  {
+   "type": "paragraph",
+   "text": "FLUOR. This word, used as an adjective, is applied to signify the habitual fluidity of any substance, or that property by which a substance cannot be rendered solid, and is employed as an epithet to distinguish such substances from others of the same kind, but which are habitually solid, or which may be rendered solid. Acids, for instance, which are habitually fluid, as all the mineral and some vegetable acids, are called fluor acids, in order to distinguish them from the acid of tartar and acid essential salts, which are naturally concrete. Also volatile alkali treated with quicklime, or with metallic earths, so that it is always liquid and not crystallized, is called fluor volatile alkali, to distinguish it from the concrete and crystallizable volatile alkali."
+  },
+  {
+   "type": "signature",
+   "text": "D d 2"
+  },
+  {
+   "type": "catchword",
+   "text": "By"
+  }
+ ],
+ "tables": [],
+ "figures": [],
+ "symbols": [],
+ "uncertain": [],
+ "usage": {
+  "input_tokens": 3771,
+  "output_tokens": 685
+ },
+ "attempts": 2,
+ "retry_log": [
+  "malformed_output"
+ ],
+ "elapsed_s": 61.7
+}

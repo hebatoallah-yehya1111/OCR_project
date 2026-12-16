@@ -132,6 +132,8 @@ def process_page(path, cfg, client, store, limiter, abort: threading.Event) -> s
         fig["bbox_px"] = [round(x0 / 1000 * img.width), round(y0 / 1000 * img.height),
                           round(x1 / 1000 * img.width), round(y1 / 1000 * img.height)]  # x0,y0,x1,y1
     flags = validate.check(ex)
+    if any(n.startswith("cell_layout_noise") for n in notes):
+        flags = sorted(set(flags) | {"table_cell_layout_noise"})
     rec = {**base, "status": "ok", "model": cfg.model, "quality": validate.quality(flags),
            "quality_flags": flags, "normalizations": notes, **data, "usage": usage,
            "attempts": attempts, "retry_log": events,

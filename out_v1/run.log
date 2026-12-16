@@ -1,0 +1,39 @@
+2026-12-14 21:11:24,171 INFO 6 pages total, 0 already done, 6 to do, 0 given up
+2026-12-14 21:11:25,955 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:11:27,979 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-12-14 21:11:27,982 ERROR Stopping the run: HTTP 404: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d
+2026-12-14 21:11:27,982 INFO scan_003 -> skipped
+2026-12-14 21:11:27,982 INFO scan_004 -> skipped
+2026-12-14 21:11:27,982 INFO scan_005 -> skipped
+2026-12-14 21:11:27,982 INFO scan_006 -> skipped
+2026-12-14 21:11:31,940 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:11:34,102 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-12-14 21:11:34,105 ERROR Stopping the run: HTTP 404: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d
+2026-12-14 21:11:34,107 ERROR Run stopped early: HTTP 404: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d
+2026-12-14 21:11:34,132 INFO exported: {'pages_jsonl': 6, 'train_jsonl': 0}
+2026-12-14 21:13:45,578 INFO 6 pages total, 0 already done, 6 to do, 0 given up
+2026-12-14 21:13:46,836 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:13:51,628 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-12-14 21:13:52,810 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:13:57,864 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:13:57,895 INFO scan_001 -> ok
+2026-12-14 21:13:58,815 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:01,923 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-12-14 21:14:04,814 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:10,812 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:15,086 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-12-14 21:14:16,358 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:14:16,365 INFO scan_003 -> ok
+2026-12-14 21:14:16,815 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:22,807 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:27,987 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:14:27,993 INFO scan_002 -> ok
+2026-12-14 21:14:28,819 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:14:30,268 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:14:30,301 INFO scan_004 -> ok
+2026-12-14 21:14:34,323 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:14:34,331 INFO scan_005 -> ok
+2026-12-14 21:14:34,813 INFO AFC is enabled with max remote calls: 10.
+2026-12-14 21:15:59,804 INFO HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-14 21:15:59,840 INFO scan_006 -> ok
+2026-12-14 21:15:59,851 INFO exported: {'pages_jsonl': 6, 'train_jsonl': 5}

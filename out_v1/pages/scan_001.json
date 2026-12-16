@@ -1,0 +1,174 @@
+{
+ "page_id": "scan_001",
+ "source_file": "scan_001.jpg",
+ "schema_version": 1,
+ "prompt_version": "v1",
+ "image": {
+  "width": 1407,
+  "height": 2000
+ },
+ "ink_score": 0.20593,
+ "status": "ok",
+ "model": "gemini-3.5-flash-lite",
+ "quality": "ok",
+ "quality_flags": [
+  "figure_without_label:4"
+ ],
+ "page_type": "price_list",
+ "printed_page_number": "3",
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "3"
+  }
+ ],
+ "tables": [
+  {
+   "title": null,
+   "kind": "price_list",
+   "columns": [
+    "No.",
+    "description",
+    "price"
+   ],
+   "rows": [
+    [
+     "116t.",
+     "Air Pump, with lever handle, frame of solid mahogany, highly polished, 31x19 in., brass cylinders 12x4 in. brass tubes and stopcock, heavy brass plate 12 in. dia., the plate is elevated 43 in. from the floor",
+     "$125.00"
+    ],
+    [
+     "116a.",
+     "Manometer Gauges, for above air pumps",
+     "5.00"
+    ],
+    [
+     "117t.",
+     "Air Pump, Rotatory, for compressing and exhausting gases. The construction of the pump is such that a pressure of 100 lbs. to the square inch can be obtained with comparatively little effort. Height of the pump from floor to top of wheel 40 in., size of base 14x14 in., dia. of wheel 20 in., dia. of chamber 6\\frac{1}{2}x2 in. stroke. Weight of pump 90 lbs.",
+     "35.00"
+    ],
+    [
+     "118t.",
+     "Rotatory, double wheel. Height of pump from floor to top of wheel 43\\frac{1}{2} in., size of base 14x14in., dia. of wheel 20\\frac{1}{4} in.; dia. of chamber 8x2 in. stroke. Weight of entire pump 150 lbs.",
+     "50.00"
+    ],
+    [
+     "119t.",
+     "with Receiver, for compressed air, No 1. The receiver is 22 in. high and 10 in. in dia., tested to 100 lbs. hydraulic pressure, and warranted to stand the maximum pressure of 50 lbs. Air pump is 21\\frac{1}{2} in. high. Both are nickel-plated and well finished. Complete, with test-gauge and 4 feet lined rubber tubing and 4 feet silk covered rubber tubing.",
+     "30.00"
+    ],
+    [
+     "120t.",
+     "with Receiver, as above, but the receiver having 2 exhaust valves and two pieces of 4 feet silk covered rubber tubing",
+     "35.00"
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "description": "An air pump with a glass receiver on a mahogany stand.",
+   "label": "116",
+   "bbox": [
+    119.0,
+    96.0,
+    340.0,
+    301.0
+   ],
+   "bbox_px": [
+    135,
+    238,
+    424,
+    680
+   ]
+  },
+  {
+   "description": "A rotatory air pump with a single large wheel.",
+   "label": "117",
+   "bbox": [
+    143.0,
+    487.0,
+    340.0,
+    631.0
+   ],
+   "bbox_px": [
+    685,
+    286,
+    888,
+    680
+   ]
+  },
+  {
+   "description": "A rotatory air pump with double wheels.",
+   "label": "118",
+   "bbox": [
+    141.0,
+    742.0,
+    340.0,
+    891.0
+   ],
+   "bbox_px": [
+    1044,
+    282,
+    1254,
+    680
+   ]
+  },
+  {
+   "description": "A hand air pump with rubber tubing.",
+   "label": "119",
+   "bbox": [
+    499.0,
+    84.0,
+    648.0,
+    329.0
+   ],
+   "bbox_px": [
+    118,
+    998,
+    463,
+    1296
+   ]
+  },
+  {
+   "description": "A single-cylinder air pump on a base.",
+   "label": null,
+   "bbox": [
+    425.0,
+    441.0,
+    645.0,
+    561.0
+   ],
+   "bbox_px": [
+    620,
+    850,
+    789,
+    1290
+   ]
+  },
+  {
+   "description": "A large cylindrical receiver with attached pump and pressure gauge.",
+   "label": "120",
+   "bbox": [
+    375.0,
+    617.0,
+    655.0,
+    886.0
+   ],
+   "bbox_px": [
+    868,
+    750,
+    1247,
+    1310
+   ]
+  }
+ ],
+ "symbols": [],
+ "uncertain": [],
+ "usage": {
+  "input_tokens": 1519,
+  "output_tokens": 1059
+ },
+ "attempts": 1,
+ "elapsed_s": 11.2
+}

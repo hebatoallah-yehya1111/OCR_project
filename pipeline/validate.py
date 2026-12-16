@@ -7,7 +7,7 @@ from .schema import PageExtraction
 # A page with any of these is marked quality = "review" and kept out of the training file.
 SEVERE = {"no_content", "blank_with_content", "bbox_invalid", "repetition_loop",
           "plate_without_figures", "price_list_without_table", "table_ragged",
-          "suspect_f_for_s"}
+          "suspect_f_for_s", "table_cell_layout_noise"}
 
 
 # Words that only appear when a long s was read as f (not English words).

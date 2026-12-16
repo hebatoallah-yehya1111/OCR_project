@@ -41,6 +41,21 @@ python run.py                   # run + export + summary
   such pages in a row the run stops and tells you to wait.
 - Each page record keeps `retry_log` (why earlier attempts failed).
 
+## Version 3 changes (after comparing v1 and v2 on the same 6 pages)
+- Prompt v3: do not modernise spelling (v2 changed "Rotatory" to "Rotary"), do not transcribe
+  dot leaders, keep "per set"/"each" in the price cell, a grid inside a price list is its own
+  table, one figure per bracketed group of drawings.
+- Normalizer: collapses whitespace/newlines in table cells, strips trailing dot leaders, retypes a
+  spaced-capitals heading at the top ("B U T T E R") as running_header.
+- New flag `table_cell_layout_noise` (page copied the page layout into a cell) -> quality review.
+- `python run.py --only scan_001,scan_004` reprocesses chosen pages. Export and summary now always
+  cover every page of the input folder (pages not processed yet show as not_processed).
+
+## After v3
+- Prompt stays at v3. Fractions written as "6 1/2" or "1/2" are converted to "6½" or "½" in code.
+- `python run.py renormalize` re-applies the clean-up and checks to saved pages without calling
+  the model again, then rebuilds pages.jsonl and train.jsonl.
+
 ## Known limits of the checks
 - `quality: ok` means the structure passes the checks, not that the text is correct.
   In the first 6 pages, wrong text and wrong block types appeared on pages marked ok.

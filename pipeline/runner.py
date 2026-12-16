@@ -18,8 +18,10 @@ def list_pages(input_dir: str) -> list[Path]:
     return sorted(p for p in Path(input_dir).iterdir() if p.suffix.lower() in IMAGE_EXT)
 
 
-def run_pipeline(cfg, client=None, limit: int | None = None) -> dict:
+def run_pipeline(cfg, client=None, limit: int | None = None, only: set | None = None) -> dict:
     pages = list_pages(cfg.input_dir)
+    if only:
+        pages = [p for p in pages if p.stem in only]
     if limit:
         pages = pages[:limit]
     store = Store(cfg.output_dir)

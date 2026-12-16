@@ -1,0 +1,83 @@
+{
+ "page_id": "scan_005",
+ "source_file": "scan_005.jpg",
+ "schema_version": 1,
+ "prompt_version": "v2",
+ "image": {
+  "width": 1393,
+  "height": 2000
+ },
+ "ink_score": 0.1604,
+ "status": "ok",
+ "model": "gemini-3.5-flash-lite",
+ "quality": "ok",
+ "quality_flags": [],
+ "normalizations": [],
+ "page_type": "text",
+ "printed_page_number": null,
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "A C I D"
+  },
+  {
+   "type": "paragraph",
+   "text": "saline fountains and pits, since all these salts do not differ from sea-salt, but in their origin."
+  },
+  {
+   "type": "paragraph",
+   "text": "The marine acid, as well as the nitrous and vitriolic, is never found alone and pure; but it is always combined with an alkali, so as to form a neutral salt, which is dissolved copiously in the sea, to which it gives a saline taste."
+  },
+  {
+   "type": "paragraph",
+   "text": "This neutral salt is also found crystallized in large transparent masses within the earth, and is then called Sal-gem, or fossile salt."
+  },
+  {
+   "type": "paragraph",
+   "text": "It is also dissolved in the waters of some wells or fountains, which may be owing to these waters communicating by subterraneous passages with the sea, or to their passing through mines of Sal-gem."
+  },
+  {
+   "type": "paragraph",
+   "text": "The marine acid has all the general properties of saline acid substances."
+  },
+  {
+   "type": "paragraph",
+   "text": "It differs from the vitriolic acid in the following circumstances: it is more light and volatile; it has smell and color; it emits vapors; it has less affinity with fixed alkalies and absorbent earths; and, like the nitrous acid, it forms with absorbent earths no salts but such as are deliquescent."
+  },
+  {
+   "type": "paragraph",
+   "text": "It differs from the nitrous acid by its color, which is more yellow and less red; by the whiteness of its vapors, which are visible only in open air; by its smell, which resembles saffron; by a weaker affinity with absorbent earths and fixed alkalies. (b)"
+  },
+  {
+   "type": "paragraph",
+   "text": "The marine acid cannot be so much concentrated as the vitriolic and nitrous acids, because it is much more volatile."
+  },
+  {
+   "type": "paragraph",
+   "text": "This acid cannot be so easily combined with phlogiston as the vitriolic and nitrous, and we are not certain that some medium is not requisite for such a combination."
+  },
+  {
+   "type": "paragraph",
+   "text": "Although the properties of the marine acid are as well known as those of the nitrous and vitriolic, yet chemists are far from understanding the nature of this saline substance equally well. Becker, according to his theory of acids, attributes the distinguishing properties of the marine acid to that principle which he calls mercurial earth. But he supports his opinion by no other proofs, than by some"
+  },
+  {
+   "type": "footnote",
+   "text": "(b) Marine acid differs from the nitrous in another instance, besides those mentioned in the text. It readily dissolves metallic calxes, which are little affected by nitrous acid. Hence it extracts from most colored earths and stones the metallic calxes, by which the color of these substances is produced."
+  },
+  {
+   "type": "catchword",
+   "text": "appear-"
+  }
+ ],
+ "tables": [],
+ "figures": [],
+ "symbols": [],
+ "uncertain": [],
+ "usage": {
+  "input_tokens": 1866,
+  "output_tokens": 799
+ },
+ "attempts": 1,
+ "retry_log": [],
+ "elapsed_s": 9.2
+}

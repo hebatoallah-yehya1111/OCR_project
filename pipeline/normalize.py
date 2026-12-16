@@ -8,6 +8,10 @@ FRACTIONS = {("1", "2"): "½", ("1", "4"): "¼", ("3", "4"): "¾", ("1", "3"): "
              ("2", "3"): "⅔", ("1", "8"): "⅛", ("3", "8"): "⅜", ("5", "8"): "⅝", ("7", "8"): "⅞"}
 LATEX_FRAC = re.compile(r"\$?(\d*)\s*\\[dt]?frac\{(\d+)\}\{(\d+)\}\$?")
 PRICE_COLUMNS = ["item_no", "description", "price"]
+SLASH_FRAC = re.compile(r"(?<![\d/])(?:(\d+) ?)?(1/2|1/4|3/4|1/3|2/3|1/8|3/8|5/8|7/8)(?![\d/])")
+FRAC_CHARS = "½¼¾⅓⅔⅛⅜⅝⅞"
+SPACED_CAPS = re.compile(r"^(?:[A-Z] ){2,}[A-Z]$")
+LEADERS = re.compile(r"\s*\.{2,}\s*$")
 
 
 def _frac(m: re.Match) -> str:
@@ -36,14 +40,33 @@ def normalize(ex: PageExtraction) -> tuple[PageExtraction, list[str]]:
             s = s.replace("ſ", "s")
         s, n = LATEX_FRAC.subn(_frac, s)
         notes["latex_fraction_fixed"] += n
+        s, n = SLASH_FRAC.subn(
+            lambda m: (m.group(1) or "") + FRACTIONS[tuple(m.group(2).split("/"))], s)
+        notes["slash_fraction_converted"] += n
+        s, n = re.subn(f"(\\d) ([{FRAC_CHARS}])", r"\1\2", s)   # "6 ½" -> "6½"
+        notes["fraction_space_removed"] += n
         return s
+
+    def clean_cell(s: str | None) -> str | None:
+        s = clean(s)
+        if s is None:
+            return None
+        if s.count("\n") >= 3 or re.search(r" {4,}", s):
+            notes["cell_layout_noise"] += 1          # model copied page layout into a cell
+        s2 = LEADERS.sub("", s)
+        if s2 != s:
+            notes["dot_leader_stripped"] += 1
+        s3 = re.sub(r"\s+", " ", s2).strip()
+        if s3 != s2:
+            notes["cell_whitespace_collapsed"] += 1
+        return s3
 
     for b in ex.blocks:
         b.text = clean(b.text)
     for t in ex.tables:
         t.title = clean(t.title)
-        t.columns = [clean(c) for c in t.columns]
-        t.rows = [[clean(c) for c in row] for row in t.rows]
+        t.columns = [clean_cell(c) for c in t.columns]
+        t.rows = [[clean_cell(c) for c in row] for row in t.rows]
     for f in ex.figures:
         f.description = clean(f.description)
         f.label = clean(f.label)
@@ -59,6 +82,11 @@ def normalize(ex: PageExtraction) -> tuple[PageExtraction, list[str]]:
         if len(kept) != len(ex.blocks):
             notes["page_number_block_removed"] += len(ex.blocks) - len(kept)
             ex.blocks = kept
+
+    for b in ex.blocks[:2]:                           # guide word in spaced capitals at the top
+        if b.type == "heading" and SPACED_CAPS.match(b.text.strip()):
+            b.type = "running_header"
+            notes["spaced_caps_retyped_header"] += 1
 
     for b in ex.blocks:
         if b.type == "catchword" and looks_like_signature(b.text):

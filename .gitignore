@@ -3,6 +3,3 @@ out/
 scans/
 __pycache__/
 *.pyc
-venv/
-out_v1/
-.pytest_cache/
