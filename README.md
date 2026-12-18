@@ -61,8 +61,3 @@ python run.py                   # run + export + summary
   In the first 6 pages, wrong text and wrong block types appeared on pages marked ok.
 - A wrong catchword (for example reading the signature instead of the real catchword)
   is only partly repaired: the type is corrected, but a missing real catchword is not found.
-
-## Not done / not verified
-- Not yet run against the real API or the full 300 pages.
-- Blank-page shortcut is off until calibrated (`python run.py scores`).
-- Labels in `train.jsonl` are model output, not human-checked, except pages you check yourself.
