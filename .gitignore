@@ -4,3 +4,6 @@ scans/
 __pycache__/
 *.pyc
 venv/
+out_v1/
+out_v2/
+out_v3_trial/
