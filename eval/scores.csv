@@ -1,0 +1,11 @@
+page_id,page_type,text_ok_0_5,block_types_ok_0_5,tables_ok_0_5,figures_ok_0_5,symbols_ok_0_5,missing_or_invented,notes
+scan_107,text,5,5,,,,none found,"c of 'crystallized' is blotted in print, output 'rystallized' (faithful). Long s normalised to s by design. Footnote + catchword correct."
+scan_277,text,4,3,,,,'comparatively' glued from 'com-' + catchword,"Running head CRYSTALLIZATION typed as heading, 'VOL. I.' typed as running_header. Line-end hyphens removed."
+scan_164,price_list,3,3,2,4,,7 literal '\u00bd'-style escapes; wrong glyph for 9 3/8,"Sub-tables flattened: prices for 2710/2711 sit inside description cells, price column empty. Figures: 5/5, boxes good; label of fig 1 (2715) partly hidden, verify."
+scan_138,price_list,4,3,4,4,,dash ditto marks dropped in 2645/2646; 'each' inside price cell,'See also...' line (page bottom) emitted before the table: reading order wrong. Figure 3 description merges 2639n and 2640.
+scan_016,plate,4,3,2,3,,"13 figures found, 1 bbox wrong","Small capacity/price tables broken: 830 has 1 of 3 prices, extra generic 4-col table with no item link. bbox of 838 overlaps 833 and is far too tall. Descriptions generic."
+scan_032,symbols,5,4,,,3,~44 of 106 signs described only as 'symbol',"All 106 entries found, words correct, column order right. Sign descriptions weak or wrong (Zinc 'Ze', Sea-Salt 'e.e')."
+scan_080,index,4,3,3,,,none verified one by one,"Two printed columns zipped into 4-col rows, so each row pairs two unrelated entries (all ~68 left and ~67 right entries present). Column heads 'PAGE' typed as two running_headers."
+scan_193,blank,5,5,,,,none,Correctly empty blank page.
+scan_117,price_list,4,3,3,3,,drawing 1440a not separate,"Sub-tables (stoppers, tubing sizes) values correct but not linked to items 1439/1445-1448. Heading+paragraph emitted before the table. Fig 2 box covers two drawings (1439+1440a). table_ragged flag partly padding."
+scan_242,plate,4,5,3,4,,none,"All 8 sub-table values correct, but not linked to items 682-690 (main table prices empty). table_ragged flags are padding artefacts, not real errors. 9/9 figures, boxes good."

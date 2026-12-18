@@ -32,6 +32,7 @@ class GeminiClient:
                 contents=[t.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"), prompt],
                 config=t.GenerateContentConfig(**config_kwargs),
             )
+            print(resp.text)
         except Exception as exc:            # map SDK errors to our own classes
             raise _map_error(exc) from exc
         um = getattr(resp, "usage_metadata", None)

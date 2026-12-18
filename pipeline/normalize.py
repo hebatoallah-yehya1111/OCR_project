@@ -38,6 +38,9 @@ def normalize(ex: PageExtraction) -> tuple[PageExtraction, list[str]]:
         if "ſ" in s:
             notes["long_s_replaced"] += s.count("ſ")
             s = s.replace("ſ", "s")
+        if re.search(r"\\u[0-9a-fA-F]{4}", s):
+            s, n = re.subn(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)
+            notes["unicode_escape_decoded"] += n
         s, n = LATEX_FRAC.subn(_frac, s)
         notes["latex_fraction_fixed"] += n
         s, n = SLASH_FRAC.subn(

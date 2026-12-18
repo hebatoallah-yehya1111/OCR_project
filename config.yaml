@@ -2,7 +2,7 @@ input_dir: scans
 output_dir: out
 
 provider: gemini        # gemini | mock
-model: SET_ME           # run `python list_models.py` and copy a vision-capable model name here
+model: gemini-3.5-flash-lite           # run `python list_models.py` and copy a vision-capable model name here
 use_response_schema: true   # set to false if the API rejects the schema; output is still validated
 
 workers: 2
@@ -23,5 +23,5 @@ blank:
   ink_threshold: 0.002
 
 pricing:                    # fill from the provider's price page to get a cost estimate
-  input_per_million: null
-  output_per_million: null
+  input_per_million: 0
+  output_per_million: 0

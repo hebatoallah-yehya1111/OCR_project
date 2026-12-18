@@ -60,6 +60,7 @@ def main(argv=None) -> int:
     if args.command == "run":
         try:
             result = run_pipeline(cfg, limit=args.limit, only=only)
+            print(result)
         except Fatal as exc:
             logging.error("Cannot start: %s", exc)
             return 2

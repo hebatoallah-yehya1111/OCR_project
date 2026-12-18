@@ -3,3 +3,4 @@ out/
 scans/
 __pycache__/
 *.pyc
+venv/
